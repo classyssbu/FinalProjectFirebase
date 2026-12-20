@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111018">
+    <meta name="description" content="A curated collection of popular anime.">
+    <title>Frame — Anime, worth watching</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script type="module" src="javascript/index.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Frame home"><span class="brand__mark">F</span>frame<span class="brand__dot">.</span></a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="site-nav__link is-current" href="index.html">Discover</a>
+        <a class="site-nav__link" href="login.html">Admin <span aria-hidden="true">↗</span></a>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow__line"></span> A CURATED ANIME COLLECTION</p>
+          <h1>Stories that<br>stay with <span>you.</span></h1>
+          <p class="hero__description">Find your next favorite in a handpicked collection of anime worth watching.</p>
+          <a class="button button--light" href="#collection">Explore the collection <span aria-hidden="true">↓</span></a>
+        </div>
+        <div class="hero__art" aria-hidden="true">
+          <div class="hero__orb hero__orb--one"></div>
+          <div class="hero__orb hero__orb--two"></div>
+          <div class="hero__poster">
+            <div class="poster-sun"></div><div class="poster-mountain poster-mountain--back"></div><div class="poster-mountain poster-mountain--front"></div>
+            <div class="poster-caption">A WORLD<br>OF STORIES</div>
+          </div>
+          <span class="hero__spark hero__spark--one">✳</span><span class="hero__spark hero__spark--two">✦</span>
+          <span class="hero__art-label">YOUR NEXT OBSESSION<br>STARTS HERE</span>
+        </div>
+        <div class="hero__index"><span>01</span><span class="hero__index-line"></span><span>04</span></div>
+      </section>
+      <section class="collection section-shell" id="collection">
+        <div class="section-heading">
+          <div><p class="eyebrow"><span class="eyebrow__line"></span> THE SHORTLIST</p><h2>Popular <span>right now.</span></h2></div>
+          <label class="search-box">
+            <span class="sr-only">Search anime or publisher</span>
+            <span class="search-box__icon" aria-hidden="true">⌕</span>
+            <input id="catalog-search" type="search" placeholder="Find a title..." autocomplete="off">
+          </label>
+        </div>
+        <div id="catalog-status" class="notice" role="status" hidden></div>
+        <div id="show-count" class="collection__count" aria-live="polite"></div>
+        <div id="show-grid" class="show-grid" aria-live="polite">
+          <div class="loading-state"><span class="spinner"></span> Loading the collection...</div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><a class="brand brand--small" href="index.html"><span class="brand__mark">F</span>frame<span class="brand__dot">.</span></a><span>Made for the stories we carry with us.</span><span>© <span id="year"></span> FRAME</span></footer>
+    <script>document.querySelector("#year").textContent = new Date().getFullYear();</script>
+  </body>
+</html>

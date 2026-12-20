@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111018">
+    <title>Dashboard — Frame</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script type="module" src="javascript/admin.js"></script>
+  </head>
+  <body class="admin-page">
+    <header class="site-header admin-header">
+      <a class="brand" href="index.html"><span class="brand__mark">F</span>frame<span class="brand__dot">.</span><span class="admin-header__tag">STUDIO</span></a>
+      <div class="admin-header__user"><span id="admin-email">Checking session…</span><button id="sign-out" class="button button--small button--outline" type="button">Sign out</button></div>
+    </header>
+    <main class="admin-shell">
+      <div class="admin-intro">
+        <div><p class="eyebrow"><span class="eyebrow__line"></span> COLLECTION CONTROL</p><h1>Your <span>dashboard.</span></h1></div>
+        <a class="text-link" href="index.html">View public site ↗</a>
+      </div>
+      <div id="admin-notice" class="notice" role="status" hidden></div>
+      <div class="admin-tabs" role="tablist" aria-label="Manage collection">
+        <button class="admin-tab is-active" id="shows-tab" type="button" role="tab" aria-selected="true" data-view-target="shows">Anime</button>
+        <button class="admin-tab" id="publishers-tab" type="button" role="tab" aria-selected="false" data-view-target="publishers">Publishers</button>
+      </div>
+      <section class="admin-view" data-admin-view="shows" role="tabpanel" aria-labelledby="shows-tab">
+        <div class="admin-columns">
+          <div class="admin-form-panel">
+            <p class="eyebrow"><span class="eyebrow__line"></span> ANIME DETAILS</p><h2>Add a title</h2>
+            <form id="show-form" class="form-stack">
+              <input name="id" type="hidden">
+              <label class="field"><span>Title</span><input name="name" type="text" required maxlength="160" placeholder="e.g. Spirited Away"></label>
+              <div class="form-row">
+                <label class="field"><span>Release year</span><input name="release_year" type="number" min="1900" max="2100" placeholder="2024"></label>
+                <label class="field"><span>IMDb rating</span><input name="IMDb_rating" type="number" min="0" max="10" step="0.1" placeholder="8.5"></label>
+              </div>
+              <label class="field"><span>Poster image URL</span><input name="image" type="url" placeholder="https://example.com/poster.jpg"></label>
+              <label class="field"><span>Website URL <small>Optional</small></span><input name="url" type="url" placeholder="https://example.com"></label>
+              <label class="field"><span>IMDb URL <small>Optional</small></span><input name="IMDb_url" type="url" placeholder="https://www.imdb.com/title/..."></label>
+              <label class="field"><span>Publisher</span><select name="publisher_id"><option value="">Select a publisher</option></select></label>
+              <div class="form-actions"><button class="button button--light" type="submit">Add anime</button><button class="button button--quiet" type="button" data-cancel>Cancel</button></div>
+            </form>
+          </div>
+          <div class="admin-list-panel">
+            <div class="admin-list-heading"><div><p class="eyebrow"><span class="eyebrow__line"></span> LIBRARY</p><h2>Anime titles</h2></div></div>
+            <div id="admin-show-list" class="manage-list"><p class="list-empty">Loading titles…</p></div>
+          </div>
+        </div>
+      </section>
+      <section class="admin-view" data-admin-view="publishers" role="tabpanel" aria-labelledby="publishers-tab" hidden>
+        <div class="admin-columns">
+          <div class="admin-form-panel">
+            <p class="eyebrow"><span class="eyebrow__line"></span> PUBLISHER DETAILS</p><h2>Add a publisher</h2>
+            <form id="publisher-form" class="form-stack">
+              <input name="id" type="hidden">
+              <label class="field"><span>Name</span><input name="name" type="text" required maxlength="160" placeholder="e.g. Studio Ghibli"></label>
+              <label class="field"><span>Logo image URL</span><input name="logo" type="url" placeholder="https://example.com/logo.png"></label>
+              <label class="field"><span>Website URL</span><input name="url" type="url" placeholder="https://example.com"></label>
+              <div class="form-actions"><button class="button button--light" type="submit">Add publisher</button><button class="button button--quiet" type="button" data-cancel>Cancel</button></div>
+            </form>
+          </div>
+          <div class="admin-list-panel">
+            <div class="admin-list-heading"><div><p class="eyebrow"><span class="eyebrow__line"></span> DIRECTORY</p><h2>Publishers</h2></div></div>
+            <div id="publisher-list" class="manage-list"><p class="list-empty">Loading publishers…</p></div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer"><a class="brand brand--small" href="index.html"><span class="brand__mark">F</span>frame<span class="brand__dot">.</span></a><span>Keep the stories coming.</span><span>STUDIO / ADMIN</span></footer>
+  </body>
+</html>

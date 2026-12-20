@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#111018">
+    <title>Sign in — Frame</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+    <script type="module" src="javascript/login.js"></script>
+  </head>
+  <body class="auth-page">
+    <header class="site-header">
+      <a class="brand" href="index.html" aria-label="Frame home"><span class="brand__mark">F</span>frame<span class="brand__dot">.</span></a>
+      <a class="site-nav__link" href="index.html">← Back to collection</a>
+    </header>
+    <main class="auth-layout">
+      <section class="auth-panel">
+        <p class="eyebrow"><span class="eyebrow__line"></span> PRIVATE ACCESS</p>
+        <h1>Welcome<br><span>back.</span></h1>
+        <p class="auth-panel__intro">Sign in to manage your anime collection and publishers.</p>
+        <div id="login-notice" class="notice" role="alert" hidden></div>
+        <form id="login-form" class="form-stack">
+          <label class="field"><span>Email address</span><input name="email" type="email" autocomplete="username" placeholder="you@example.com" required></label>
+          <label class="field"><span>Password</span><input name="password" type="password" autocomplete="current-password" placeholder="Your password" required></label>
+          <button class="button button--light button--full" type="submit">Sign in</button>
+        </form>
+        <p class="auth-footnote">Authorized accounts only.</p>
+      </section>
+      <aside class="auth-art" aria-hidden="true">
+        <div class="auth-art__shape"></div><span class="auth-art__mark">F</span>
+        <p>Every great story<br>begins somewhere.</p><span class="auth-art__caption">FRAME / ANIME ARCHIVE</span>
+      </aside>
+    </main>
+  </body>
+</html>
